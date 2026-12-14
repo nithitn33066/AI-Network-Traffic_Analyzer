@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tech Growth — an academic project exploring AI-assisted network traffic analysis.">
+<title>Tech Growth | Network Intelligence</title>
+<style>
+:root{
+  --bg:#080d18;--surface:#101827;--surface2:#131f31;--line:#243248;
+  --text:#edf4ff;--muted:#9aabc1;--cyan:#53e0d0;--blue:#79a8ff;
+  --purple:#a995ff;--green:#68dfad;--amber:#f4c46b;--red:#ff8198;
+  --radius:18px;--shadow:0 24px 70px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080d18eF;border-bottom:1px solid #243248b0;backdrop-filter:blur(16px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.3px}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111b;font-size:19px;font-weight:950;box-shadow:0 7px 24px #53e0d033}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:-2px}
+.navlinks{display:flex;align-items:center;gap:25px;color:#b8c6d8;font-size:12px;font-weight:650}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:800;transition:.2s;cursor:pointer}
+.nav-cta,.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#07151c}
+.btn:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 9px 25px #53e0d022}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px}
+.hero{position:relative;padding:92px 0 75px;overflow:hidden}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-180px;top:-290px;background:radial-gradient(circle,#254c6d88,transparent 68%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;left:-300px;bottom:-300px;background:radial-gradient(circle,#184d5480,transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:55px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:850}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(43px,5.7vw,70px);line-height:1.02;letter-spacing:-3.8px;margin:20px 0}
+.gradient{background:linear-gradient(100deg,var(--cyan),#8bb7ff 65%,#b39aff);color:transparent;background-clip:text}
+.hero-copy{max-width:590px;color:#aebdd0;font-size:15px;line-height:1.9;margin:0 0 28px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.btn.secondary{background:#111d2d;color:var(--text)}
+.micro{margin-top:21px;color:#71839c;font-size:11px}
+.visual{position:relative;padding:18px;border:1px solid #34465d;border-radius:22px;background:linear-gradient(145deg,#142438,#0b1422);box-shadow:var(--shadow);transform:rotate(.7deg)}
+.visual-top{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 15px;border-bottom:1px solid var(--line);font-size:10px;color:#b5c5d8;letter-spacing:1px;font-weight:800}
+.live-label{color:var(--green);font-size:9px;letter-spacing:1px}
+.live-label:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+.visual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:15px 0}
+.vstat{background:#0a1523;border:1px solid #20334a;border-radius:12px;padding:12px}
+.vstat small{display:block;color:#8296ae;font-size:9px}
+.vstat strong{display:block;font-size:21px;letter-spacing:-.8px;margin-top:4px}
+.vchart{height:150px;border:1px solid #20334a;border-radius:12px;background:#091321;padding:8px}
+.vchart svg{width:100%;height:100%}
+.visual-bottom{display:flex;justify-content:space-between;color:#8094ab;font-size:9px;padding:10px 2px 0}
+.section{padding:82px 0}
+.section.alt{background:#0b1320;border-block:1px solid #1c2a3d}
+.section-head{max-width:700px;margin:0 auto 35px;text-align:center}
+.kicker{color:var(--cyan);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:850}
+h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.7px;line-height:1.15;margin:10px 0}
+.section-head p{color:var(--muted);font-size:13px;margin:0}
+.section-row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section-row h2{font-size:30px;margin:7px 0 0}
+.section-row p{color:var(--muted);font-size:12px;margin:0}
+.dashboard{border:1px solid #2a3d55;background:linear-gradient(145deg,#101d2e,#0c1523);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.dashbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}
+.dashbar strong{font-size:13px}
+.sample{font-size:9px;letter-spacing:1px;color:var(--amber);border:1px solid #5b4826;background:#2c2518;border-radius:30px;padding:5px 9px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:13px}
+.metric{padding:16px;border:1px solid var(--line);border-radius:13px;background:#0a1523}
+.metric label{font-size:10px;color:var(--muted)}
+.metric strong{display:block;font-size:26px;letter-spacing:-1px;margin:7px 0 2px}
+.metric small{font-size:9px;color:#758ba4}
+.metric .good{color:var(--green)}.metric .alertnum{color:var(--red)}
+.dash-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:13px;margin-bottom:13px}
+.panel{background:#0a1523;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:13px}
+.panel h3{font-size:12px;margin:0}
+.panel-head p{font-size:9px;color:var(--muted);margin:3px 0 0}
+.legend{font-size:9px;color:var(--muted);white-space:nowrap}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin:0 5px 0 9px}
+.chart{width:100%;height:190px;display:block}
+.donut-area{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px 0 16px}
+.donut{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--cyan) 0 64%,var(--blue) 64% 84%,var(--amber) 84% 94%,var(--red) 94%);display:grid;place-items:center;position:relative;flex:none}
+.donut:before{content:"";position:absolute;inset:14px;border-radius:50%;background:#0a1523}
+.donut div{position:relative;text-align:center}
+.donut b{display:block;font-size:24px}.donut small{font-size:8px;color:var(--muted);letter-spacing:1px}
+.key{display:grid;gap:10px;min-width:115px}
+.key span{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
+.key b{color:var(--text)}
+.alert-list{display:grid;gap:9px}
+.alert{display:flex;gap:10px;padding:10px;border:1px solid #26374b;border-radius:10px;background:#ffffff03}
+.alert-icon{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:8px;background:#3b202b;color:var(--red);font-size:12px}
+.alert.warn .alert-icon{background:#3a301d;color:var(--amber)}
+.alert b{font-size:10px}.alert p{font-size:9px;color:var(--muted);margin:2px 0 0}
+.protocols{display:grid;gap:13px}
+.protocol{display:grid;grid-template-columns:58px 1fr 30px;gap:9px;align-items:center;font-size:9px;color:var(--muted)}
+.track{height:7px;background:#172438;border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.table-panel{margin-top:13px}
+.table-tools{display:flex;gap:8px;flex-wrap:wrap}
+.table-tools input,.table-tools select{background:#101d2e;color:var(--text);border:1px solid #2a3d55;border-radius:8px;padding:8px 10px;font-size:10px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{text-align:left;padding:11px 9px;color:#8296ad;font-size:9px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+td{padding:12px 9px;border-bottom:1px solid #203047;color:#cbd7e6;font-size:10px}
+tbody tr:hover{background:#53e0d008}
+.ip{font-family:ui-monospace,monospace}
+.tag{padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800}
+.normal{background:#12372f;color:var(--green)}.review{background:#3a301b;color:var(--amber)}.suspicious{background:#3d202c;color:var(--red)}
+.table-note{color:#7488a0;font-size:9px;margin:11px 0 0}
+.project-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.project-card,.profile-card{border:1px solid var(--line);border-radius:17px;padding:25px;background:linear-gradient(145deg,#121f31,#0c1625)}
+.project-card p,.profile-card p{font-size:12px;color:var(--muted);line-height:1.85}
+.project-card h3,.profile-card h3{font-size:18px;margin:8px 0}
+.project-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.meta-item{background:#0a1523;border:1px solid #22334a;border-radius:10px;padding:12px}
+.meta-item small{display:block;color:#8094ab;font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.meta-item b{font-size:11px}
+.profile-top{display:flex;align-items:center;gap:13px}
+.avatar{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07131b;font-size:18px;font-weight:950}
+.profile-top small{display:block;color:var(--cyan);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.profile-card .profile-note{border-top:1px solid var(--line);padding-top:14px;margin-top:17px;font-size:10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature{padding:20px;border:1px solid var(--line);border-radius:14px;background:#101b2b}
+.feature-icon{width:35px;height:35px;border-radius:10px;background:#173448;color:var(--cyan);display:grid;place-items:center;margin-bottom:13px;font-size:16px}
+.feature h3{font-size:12px;margin:0 0 6px}.feature p{font-size:10px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.step{padding:17px;border:1px solid var(--line);border-radius:13px;background:#101b2b}
+.step-num{font-size:9px;color:var(--cyan);font-weight:900;letter-spacing:1px}
+.step h3{font-size:12px;margin:7px 0 4px}.step p{font-size:10px;color:var(--muted);margin:0}
+.tech-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tech{border:1px solid #31445e;background:#0a1523;color:#c4d4e8;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#788ba2;font-size:10px}
+.footer-row{display:flex;justify-content:space-between;gap:15px;align-items:center}
+footer strong{color:#dce8f6}
+.disclaimer{margin-top:10px;max-width:850px;color:#657a93;font-size:9px}
+.toast{position:fixed;right:20px;bottom:20px;background:#15374a;border:1px solid #32718a;color:#eafaff;border-radius:10px;padding:11px 15px;font-size:11px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:35px}.visual{max-width:650px}.metrics{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.container{width:min(100% - 28px,1160px)}.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;left:14px;right:14px;top:66px;padding:14px;background:#101a29;border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:10px}.nav-cta{text-align:center}.hero{padding:65px 0 55px}h1{letter-spacing:-2.4px}.section{padding:62px 0}.dash-grid,.project-grid{grid-template-columns:1fr}.dashboard{padding:12px}.donut-area{gap:12px}.donut{width:112px;height:112px}.donut:before{inset:12px}.features{grid-template-columns:1fr}.section-row{align-items:flex-start;flex-direction:column}.footer-row{align-items:flex-start;flex-direction:column}.project-meta{grid-template-columns:1fr}.visual{transform:none}}
+@media(max-width:420px){.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:21px}.visual-stats{gap:6px}.vstat{padding:9px}.vstat strong{font-size:17px}.donut-area{flex-direction:column}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Tech Growth home">
+      <span class="brand-mark">T</span><span>TECH GROWTH<small>LEARN · BUILD · INNOVATE</small></span>
+    </a>
+    <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#project">My Project</a><a href="#capabilities">Capabilities</a><a href="#methodology">Methodology</a>
+      <a class="nav-cta" href="#dashboard">Explore dashboard ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Technology · Artificial intelligence · Cybersecurity</div>
+      <h1>See the network.<br><span class="gradient">Understand the signal.</span></h1>
+      <p class="hero-copy">Welcome to Tech Growth — a project space exploring how network traffic can be monitored, analysed and presented through an intelligent dashboard. Discover traffic patterns, review unusual activity and explore the ideas behind network analysis.</p>
+      <div class="actions">
+        <a class="btn primary" href="#dashboard">Explore the dashboard <span>↗</span></a>
+        <a class="btn secondary" href="#project">Meet the project</a>
+      </div>
+      <div class="micro">An independent academic project · AI Network Traffic Analyzer</div>
+    </div>
+    <div class="visual" aria-label="Illustrative network dashboard preview">
+      <div class="visual-top"><span>NETWORK INTELLIGENCE / OVERVIEW</span><span class="live-label">DEMO VIEW</span></div>
+      <div class="visual-stats">
+        <div class="vstat"><small>Packets analysed</small><strong>128.4K</strong></div>
+        <div class="vstat"><small>Avg. traffic</small><strong>84.6</strong></div>
+        <div class="vstat"><small>Flags to review</small><strong style="color:var(--red)">07</strong></div>
+      </div>
+      <div class="vchart">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" role="img" aria-label="Illustrative traffic trend chart">
+          <g stroke="#26394e" stroke-width="1"><path d="M0 25H500M0 62H500M0 99H500M0 136H500"/></g>
+          <path d="M0 112 C35 104 45 73 78 87 S125 61 155 77 S195 36 230 55 S270 82 305 48 S350 68 382 33 S435 55 500 19" fill="none" stroke="#53e0d0" stroke-width="3"/>
+          <path d="M0 129 C35 120 45 111 78 117 S125 93 155 107 S195 81 230 94 S270 101 305 81 S350 91 382 71 S435 84 500 60" fill="none" stroke="#829eff" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="visual-bottom"><span>60 MIN AGO</span><span>ILLUSTRATIVE TRAFFIC ACTIVITY</span><span>NOW</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="dashboard">
+  <div class="container">
+    <div class="section-row">
+      <div><div class="kicker">Project workspace</div><h2>Network analysis dashboard</h2><p>Explore the sample metrics, traffic patterns and example alerts.</p></div>
+      <span class="sample">SAMPLE DATA · DEMO MODE</span>
+    </div>
+    <div class="dashboard">
+      <div class="dashbar"><strong>TECH GROWTH / TRAFFIC MONITOR</strong><div class="actions"><button class="btn secondary" id="refreshBtn">↻ Refresh sample</button><button class="btn primary" id="scanBtn">▶ Run demo analysis</button></div></div>
+      <div class="metrics">
+        <div class="metric"><label>Total packets analysed</label><strong id="packets">128,492</strong><small>Illustrative sample count</small></div>
+        <div class="metric"><label>Average network traffic</label><strong id="bandwidth">84.6 <small>Mbps</small></strong><small>Example traffic value</small></div>
+        <div class="metric"><label>Anomalies identified</label><strong class="alertnum" id="anomalies">07</strong><small>Example flags for review</small></div>
+        <div class="metric"><label>Availability indicator</label><strong class="good">99.98%</strong><small>Illustrative value only</small></div>
+      </div>
+      <div class="dash-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Network traffic activity</h3><p>Illustrative inbound and outbound traffic · sample 60-minute window</p></div><div class="legend"><i style="background:var(--cyan)"></i>Inbound <i style="background:var(--blue)"></i>Outbound</div></div>
+          <svg class="chart" viewBox="0 0 620 190" preserveAspectRatio="none" role="img" aria-label="Sample network traffic chart">
+            <g stroke="#26394e" stroke-width="1"><path d="M0 20H620M0 58H620M0 96H620M0 134H620M0 172H620"/></g>
+            <path d="M0 145 C40 136 50 97 90 112 S145 78 185 97 S230 42 275 68 S320 105 365 60 S410 86 455 45 S525 75 620 25" fill="none" stroke="#53e0d0" stroke-width="3"/>
+            <path d="M0 165 C40 153 50 135 90 145 S145 111 185 130 S230 90 275 112 S320 128 365 91 S410 109 455 82 S525 101 620 72" fill="none" stroke="#829eff" stroke-width="3"/>
+          </svg>
+          <div class="visual-bottom"><span>60 min ago</span><span>30 min ago</span><span>Now</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Traffic classification</h3><p>Example classification breakdown</p></div></div>
+          <div class="donut-area"><div class="donut"><div><b>100%</b><small>CLASSIFIED</small></div></div><div class="key"><span>Normal <b>64%</b></span><span>Trusted <b>20%</b></span><span>Review <b>10%</b></span><span>Suspicious <b>6%</b></span></div></div>
+          <p class="table-note">Illustrative classifications, not a live security verdict.</p>
+        </article>
+      </div>
+      <div class="dash-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Security alerts for review</h3><p>Example events that may require investigation</p></div><span class="sample" id="openCount">7 OPEN</span></div>
+          <div class="alert-list" id="alertList">
+            <div class="alert"><div class="alert-icon">!</div><div><b>Unusual connection frequency</b><p>Multiple connection attempts from 185.22.14.8 · Example event</p></div></div>
+            <div class="alert warn"><div class="alert-icon">↗</div><div><b>Traffic volume spike</b><p>Outbound traffic exceeded its sample baseline · Example event</p></div></div>
+            <div class="alert warn"><div class="alert-icon">⌁</div><div><b>Unrecognised service port</b><p>Connection observed on port 8447 · Example event</p></div></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Protocol distribution</h3><p>Example relative traffic mix</p></div></div>
+          <div class="protocols">
+            <div class="protocol"><span>HTTPS</span><div class="track"><div class="fill" style="width:78%"></div></div><b>78%</b></div>
+            <div class="protocol"><span>DNS</span><div class="track"><div class="fill" style="width:52%"></div></div><b>52%</b></div>
+            <div class="protocol"><span>SSH</span><div class="track"><div class="fill" style="width:31%"></div></div><b>31%</b></div>
+            <div class="protocol"><span>HTTP</span><div class="track"><div class="fill" style="width:24%"></div></div><b>24%</b></div>
+            <div class="protocol"><span>Other</span><div class="track"><div class="fill" style="width:13%"></div></div><b>13%</b></div>
+          </div>
+        </article>
+      </div>
+      <article class="panel table-panel">
+        <div class="panel-head"><div><h3>Network connection monitor</h3><p>Example network-flow records with illustrative classifications</p></div><div class="table-tools"><input id="searchInput" type="search" placeholder="Search IP or protocol…" aria-label="Search connections"><select id="filterSelect" aria-label="Filter classification"><option value="all">All classifications</option><option value="Normal">Normal</option><option value="Review">Review</option><option value="Suspicious">Suspicious</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Source IP</th><th>Destination IP</th><th>Protocol</th><th>Port</th><th>Data rate</th><th>Classification</th></tr></thead><tbody id="connectionRows"></tbody></table></div>
+        <p class="table-note" id="rowCount">Showing example connections · sample data only</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="project">
+  <div class="container">
+    <div class="section-head"><div class="kicker">The person behind the work</div><h2>My project. My learning journey.</h2><p>A project profile that introduces the work and the student behind it.</p></div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="kicker">Academic project profile</div>
+        <h3>AI Network Traffic Analyzer</h3>
+        <p>This independent academic project explores how network traffic data can be organised, analysed and presented in a clear dashboard. Its focus is on traffic monitoring, pattern analysis, anomaly identification and reviewing example network events.</p>
+        <div class="project-meta">
+          <div class="meta-item"><small>Project author</small><b>Vujjini Nithin Rao</b></div>
+          <div class="meta-item"><small>Project type</small><b>Independent academic project</b></div>
+          <div class="meta-item"><small>Project area</small><b>AI &amp; Network Analysis</b></div>
+          <div class="meta-item"><small>Placement host listed on appraisal form</small><b>CREATE Education / WHTV and Video</b></div>
+        </div>
+      </article>
+      <aside class="profile-card">
+        <div class="profile-top"><div class="avatar">N</div><div><h3>Vujjini Nithin Rao</h3><small>Project creator</small></div></div>
+        <p>This space presents my academic project and the concepts I am exploring in technology, artificial intelligence and network analysis.</p>
+        <p class="profile-note">Tech Growth is the project identity used to bring the homepage, dashboard and project information together.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="capabilities">
+  <div class="container">
+    <div class="section-head"><div class="kicker">What the project explores</div><h2>Built around six core areas</h2><p>The dashboard brings key network-analysis concepts into one organised workspace.</p></div>
+    <div class="features">
+      <article class="feature"><div class="feature-icon">⌁</div><h3>Traffic monitoring</h3><p>Review incoming and outgoing traffic activity and sample network-flow information.</p></article>
+      <article class="feature"><div class="feature-icon">✧</div><h3>Anomaly identification</h3><p>Highlight unusual traffic behaviour that may need additional investigation.</p></article>
+      <article class="feature"><div class="feature-icon">◉</div><h3>Protocol analysis</h3><p>Explore protocol distribution to understand the types of traffic represented.</p></article>
+      <article class="feature"><div class="feature-icon">⚑</div><h3>Security alert review</h3><p>Present potentially unusual connections and example alerts in a review area.</p></article>
+      <article class="feature"><div class="feature-icon">▤</div><h3>Connection inspection</h3><p>View source and destination IP addresses, ports, protocols and classifications.</p></article>
+      <article class="feature"><div class="feature-icon">▦</div><h3>Analytics dashboard</h3><p>Bring metrics, traffic visualisation and analysis summaries together.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="methodology">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Proposed analysis workflow</div><h2>From traffic data to insight</h2><p>A high-level view of the stages represented in the project concept.</p></div>
+    <div class="steps">
+      <article class="step"><div class="step-num">01 / COLLECT</div><h3>Traffic data</h3><p>Obtain relevant network-flow records from an appropriate data source.</p></article>
+      <article class="step"><div class="step-num">02 / PREPARE</div><h3>Feature preparation</h3><p>Organise and prepare traffic attributes for analysis.</p></article>
+      <article class="step"><div class="step-num">03 / ANALYSE</div><h3>Pattern analysis</h3><p>Assess traffic behaviour and identify patterns that may be unusual.</p></article>
+      <article class="step"><div class="step-num">04 / PRESENT</div><h3>Results and review</h3><p>Display metrics, classifications and alerts in the dashboard.</p></article>
+    </div>
+    <div style="margin-top:30px"><div class="kicker">Suggested technology stack</div><div class="tech-list"><span class="tech">Python</span><span class="tech">Scikit-learn</span><span class="tech">FastAPI</span><span class="tech">React</span><span class="tech">PostgreSQL</span></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row"><div><strong>TECH GROWTH</strong> · AI Network Traffic Analyzer</div><div>Created by Vujjini Nithin Rao</div></div>
+    <div class="disclaimer">Prototype notice: all displayed values and connection records are illustrative sample data. This page does not capture packets, connect to a live network, run a trained AI model or provide real-time protection. Dashboard buttons demonstrate interactions with sample data only.</div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const sampleRows=[
+ ['192.168.1.12','172.16.0.4','HTTPS','443','12.4 Mbps','Normal'],
+ ['10.0.0.24','8.8.8.8','DNS','53','1.2 Mbps','Normal'],
+ ['185.22.14.8','192.168.1.10','TCP','8447','28.7 Mbps','Suspicious'],
+ ['192.168.1.33','172.16.0.9','SSH','22','4.8 Mbps','Review'],
+ ['10.0.0.18','151.101.1.69','HTTPS','443','9.6 Mbps','Normal'],
+ ['192.168.1.44','203.0.113.25','HTTP','80','17.1 Mbps','Review']
+];
+const $=id=>document.getElementById(id);
+function renderRows(){
+ const q=$('searchInput').value.toLowerCase(),f=$('filterSelect').value;
+ const rows=sampleRows.filter(r=>(f==='all'||r[5]===f)&&r.join(' ').toLowerCase().includes(q));
+ $('connectionRows').innerHTML=rows.map(r=>`<tr><td class="ip">${r[0]}</td><td class="ip">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="tag ${r[5].toLowerCase()}">${r[5]}</span></td></tr>`).join('');
+ $('rowCount').textContent=`Showing ${rows.length} of ${sampleRows.length} example connections · sample data only`;
+}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');window.setTimeout(()=>el.classList.remove('show'),2300)}
+$('searchInput').addEventListener('input',renderRows);
+$('filterSelect').addEventListener('change',renderRows);
+$('refreshBtn').addEventListener('click',()=>{
+ $('packets').textContent=(128492+Math.floor(Math.random()*900)).toLocaleString();
+ $('bandwidth').innerHTML=(78+Math.random()*14).toFixed(1)+' <small>Mbps</small>';
+ toast('Illustrative sample values refreshed.');
+});
+$('scanBtn').addEventListener('click',()=>{
+ const btn=$('scanBtn');btn.disabled=true;btn.textContent='Analysing…';
+ window.setTimeout(()=>{btn.disabled=false;btn.textContent='▶ Run demo analysis';$('anomalies').textContent='08';$('openCount').textContent='8 OPEN';toast('Demo analysis complete. One additional sample anomaly was flagged.');},850);
+});
+$('menuBtn').addEventListener('click',()=>{$('navLinks').classList.toggle('open')});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('open')));
+renderRows();
+</script>
+</body>
+</html>
